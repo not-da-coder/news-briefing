@@ -74,6 +74,7 @@ export default function Home() {
           <p className="text-sm text-gray-500 mt-1">
             {new Date().toLocaleDateString('en-SG', {
               weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+              timeZone: 'Asia/Singapore',
             })}
           </p>
         </div>

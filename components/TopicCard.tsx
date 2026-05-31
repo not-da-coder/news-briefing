@@ -19,6 +19,14 @@ function timeAgo(iso: string) {
   return `${Math.floor(hrs / 24)}d ago`
 }
 
+function toSGT(iso: string) {
+  return new Date(iso).toLocaleTimeString('en-SG', {
+    timeZone: 'Asia/Singapore',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
 export default function TopicCard({ topic, onRefresh, onDelete }: Props) {
   const [expanded, setExpanded] = useState<number | null>(null)
   const [refreshing, setRefreshing] = useState(false)
@@ -49,7 +57,7 @@ export default function TopicCard({ topic, onRefresh, onDelete }: Props) {
             <p className="text-xs text-gray-400 mt-0.5">
               {briefing.sentiment_emoji} {briefing.sentiment_label}
               <span className="mx-1 text-gray-600">·</span>
-              <span className="text-gray-500">{timeAgo(briefing.refreshed_at)}</span>
+              <span className="text-gray-500">{timeAgo(briefing.refreshed_at)} · {toSGT(briefing.refreshed_at)} SGT</span>
             </p>
           )}
         </div>
